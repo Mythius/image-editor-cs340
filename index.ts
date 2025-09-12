@@ -125,11 +125,11 @@ function emboss(img: Image) {
       if (x > 0 && y > 0) {
         let ulc = img.get(x - 1, y - 1);
         if (!ulc) throw new Error("ULC out of bounds");
-        if (Math.abs(c.red - ulc.red) > Math.abs(diff)) diff = c.red = ulc.red;
+        if (Math.abs(c.red - ulc.red) > Math.abs(diff)) diff = c.red - ulc.red;
         if (Math.abs(c.green - ulc.green) > Math.abs(diff))
-          diff = c.green = ulc.green;
+          diff = c.green - ulc.green;
         if (Math.abs(c.blue - ulc.blue) > Math.abs(diff))
-          diff = c.blue = ulc.blue;
+          diff = c.blue - ulc.blue;
         let grayLevel = Math.max(0, Math.min(128 + diff, 255));
         c.red = grayLevel;
         c.blue = grayLevel;
